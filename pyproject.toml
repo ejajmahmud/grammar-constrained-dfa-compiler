@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grammar-constrained-dfa-compiler"
+version = "0.1.0"
+description = "Compiles JSON Schema subsets (object properties, required keys, string/number/boolean/array, enum, regex-like character classes) into deterministic state-transition tables for token-mask simulation and validation"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+grammar-constrained-dfa-compiler = "grammar_constrained_dfa_compiler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["grammar_constrained_dfa_compiler*"]
